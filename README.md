@@ -260,3 +260,35 @@ The included raw key workflow is for local development, not production key manag
 See [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md), [ADOPTION.md](ADOPTION.md), [TRUST_BOUNDARY.md](TRUST_BOUNDARY.md), and [VERIFICATION.md](VERIFICATION.md).
 
 MIT licensed. Alpha reference implementation; independent reproduction and security review are welcome.
+
+---
+
+
+## The rest of OpenLine
+
+Wallet is one part of a larger public stack. These are shipped in separate repositories, not bundled into this package:
+
+- **[OpenLine Lite](https://github.com/terryncew/openline-lite)** — the front door: receiver-owned verification, model handoffs, evidence-impact analysis, and a GitHub Action.
+- **[OpenLine Receipt Gate](https://github.com/terryncew/openline-receipt-gate)** — receiver-owned authorization for consequential Python and LangGraph tool calls, including the `@authorize` function guard.
+- **[OpenLine Airlock](https://github.com/terryncew/openline-airlock)** — lets coding agents search for changes while keeping acceptance rules outside the agents.
+- **[openline-otel](https://github.com/terryncew/openline-otel)** — Python OpenTelemetry receipt capture and Evidence Gateway.
+- **[openline-otel-js](https://github.com/terryncew/openline-otel-js)** — JavaScript OpenTelemetry receipt capture with reciprocal Python/Node conformance.
+- **[OpenLine Claim Graph](https://github.com/terryncew/openline-claim-graph)** — traces which accepted claims and decisions need reconsideration when upstream evidence changes.
+- **[OLP Wire Canon](https://github.com/terryncew/olp-wire-canon)** — the portable byte-level receipt contract shared by producers and verifiers.
+
+If you are new to OpenLine, start with the **[OpenLine Lite Start Here guide](https://github.com/terryncew/openline-lite/blob/main/START_HERE.md)**. You do not need to install the whole stack.
+
+
+## Related terms
+
+OpenLine uses its own vocabulary for these ideas. This section maps it to the standard authorization vocabulary so readers coming from that literature can find this work. The mappings are bridges, not claims that OpenLine implements those standards.
+
+- **Receiver-owned authorization** — the system receiving an agent's request decides what the agent may do, not the agent's vendor. In XACML 3.0 terms, the receiver acts as the policy enforcement point (PEP) and policy decision point (PDP) in front of the protected resource; in OAuth 2.0 (RFC 6749) terms, it acts as the resource server that enforces access to its own resources. The owner who grants authority and the receiver who enforces it are distinct parties.
+
+- **Signed action receipts** — Lite's checks end in a receiver-signed decision receipt. A signed receipt proves who attested to what and whether the record was altered; it does not prove the recorded event was true.
+
+- **Verifiable execution** — Lite proves that the described local checks ran and that the receiver signed the resulting disposition. It does not provide verifiable computation (Gennaro, Gentry, and Parno, CRYPTO 2010), remote attestation, or proofs of execution, and it does not verify that a consequence occurred or was prevented in the world. The phrase is used here only for the signed, replayable record of the receiver's decision.
+
+- **Agent accountability and non-repudiation** — signed receipts are evidence that could support an accountability process, or serve as candidate non-repudiation evidence (ISO/IEC 13888). A record alone is neither: accountability also needs a forum that can question, judge, and impose consequences, and non-repudiation needs the full evidence lifecycle (policy, maintenance, retrieval, verification). Neither is claimed here.
+
+Full treatment: White, Terrynce, "Receiver-Owned Authority for AI Agents: Portable Mandates, Receiver Enforcement, and Verifiable Receipts", Paper I v1.0, 2026-10-07. https://doi.org/10.5281/zenodo.23219814
